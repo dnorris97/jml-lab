@@ -16,24 +16,17 @@ for emp in hr_employees():
     #         ak_set_active(user, False)
 
     # TODO 7: take away every group they're in. user_groups(user) lists them.
-        # TODO 4
-    if not emp["terminated"]:
-        continue
-
-    # TODO 5
+        # TODO 5
     user = accounts.get(emp["email"])
     if user is None:
         continue
 
-    print(f"Leaver: {emp['name']}")
+    if user["is_active"] or user_groups(user):
+        print(f"Leaver: {emp['name']}")
 
     # TODO 6
     if user["is_active"]:
         ak_set_active(user, False)
-
-    # TODO 7
-    for group in user_groups(user):
-        ak_remove_from_group(user, group)
     pass
 
 print("Leaver done.")
