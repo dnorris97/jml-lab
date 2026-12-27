@@ -16,7 +16,17 @@ for emp in hr_employees():
     #         ak_set_active(user, False)
 
     # TODO 7: take away every group they're in. user_groups(user) lists them.
-        # TODO 5
+    """LEAVER: anyone terminated in HR loses their account and every department group."""
+from jml_common import hr_employees, ak_users, ak_set_active, ak_remove_from_group, user_groups
+
+accounts = ak_users()
+
+for emp in hr_employees():
+    # TODO 4: skip anyone who is NOT terminated
+    if not emp["terminated"]:
+        continue
+
+    # TODO 5: find their account, skip if there isn't one
     user = accounts.get(emp["email"])
     if user is None:
         continue
@@ -24,9 +34,13 @@ for emp in hr_employees():
     if user["is_active"] or user_groups(user):
         print(f"Leaver: {emp['name']}")
 
-    # TODO 6
+    # TODO 6: turn the account off if it's still active
     if user["is_active"]:
         ak_set_active(user, False)
+
+    # TODO 7: remove every group they're in
+    for group in user_groups(user):
+        ak_remove_from_group(user, group)
     pass
 
 print("Leaver done.")
